@@ -2,10 +2,10 @@
 """Builds the file the apps download: one flat list of all bullets.
 
 Usage: python3 tools/build_bundle.py OUT_DIR
-Writes OUT_DIR/v1/bullets.json. The "v1" in the path is the bundle format;
+Writes OUT_DIR/v1/bullets.json and the start page OUT_DIR/index.html. The "v1" in the path is the bundle format;
 a change that older apps cannot read goes to v2 while v1 keeps being published.
 """
-import json, subprocess, sys, datetime
+import json, subprocess, sys, datetime, html
 from pathlib import Path
 
 out = Path(sys.argv[1]) / 'v1'
@@ -30,3 +30,18 @@ bundle = {
 }
 (out / 'bullets.json').write_text(json.dumps(bundle, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
 print(f'{len(bullets)} bullets, version {when}')
+
+makers = sorted({b['maker'] for b in bullets}, key=str.lower)
+date = datetime.datetime.fromtimestamp(when, datetime.timezone.utc).strftime('%Y-%m-%d')
+repo = 'https://github.com/krzysztofgw-pl/ballistics-bullets'
+page = (Path(__file__).parent / 'index.html').read_text(encoding='utf-8')
+for key, value in {
+    'COUNT': str(len(bullets)),
+    'MAKERS': html.escape(', '.join(makers)),
+    'MAKER_COUNT': str(len(makers)),
+    'DATE': date,
+    'COMMIT': html.escape(commit or 'local'),
+    'REPO': repo,
+}.items():
+    page = page.replace('{{' + key + '}}', value)
+(out.parent / 'index.html').write_text(page, encoding='utf-8')

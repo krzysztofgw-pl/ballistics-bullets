@@ -9,6 +9,8 @@ app, but any app may use it under the licence below.
 
 ## Using the data
 
+Start page: <https://krzysztofgw-pl.github.io/ballistics-bullets/>
+
 - Source files: [`bullets/`](bullets), one JSON file per maker.
 - Ready-made bundle with every bullet in one file, rebuilt on every change:
   `https://krzysztofgw-pl.github.io/ballistics-bullets/v1/bullets.json`
