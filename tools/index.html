@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ballistics bullets: open bullet database</title>
+<meta name="description" content="Open community database of rifle bullets: dimensions and ballistic coefficients (G1/G7) as JSON, free to reuse under CC BY-SA 4.0.">
+<style>
+  :root { color-scheme: light dark; --fg: #1d1f23; --muted: #5d636e; --bg: #fafafa; --card: #fff; --line: #e2e4e8; --accent: #d9661f; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e8e9ec; --muted: #a0a6b0; --bg: #15171a; --card: #1e2125; --line: #2f333a; --accent: #f08a3c; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--fg); background: var(--bg); }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 60px; }
+  h1 { font-size: 1.9rem; margin: 0 0 6px; }
+  h2 { font-size: 1.15rem; margin: 32px 0 8px; }
+  p.lead { color: var(--muted); margin: 0 0 24px; }
+  a { color: var(--accent); }
+  .stats { display: flex; flex-wrap: wrap; gap: 12px; }
+  .stat { flex: 1 1 150px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+  .stat b { display: block; font-size: 1.4rem; }
+  .stat span { color: var(--muted); font-size: .9rem; }
+  .button { display: inline-block; margin: 4px 8px 4px 0; padding: 9px 16px; border-radius: 8px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; }
+  .button.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+  code, pre { font: .88rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  pre { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; overflow-x: auto; }
+  .note { color: var(--muted); font-size: .9rem; }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ballistics bullets</h1>
+  <p class="lead">An open, community-maintained database of rifle bullets for ballistic calculators:
+    diameter, weight, published ballistic coefficients (G1, G7), length and recommended twist, each with its source.</p>
+
+  <div class="stats">
+    <div class="stat"><b>{{COUNT}}</b><span>bullets</span></div>
+    <div class="stat"><b>{{MAKER_COUNT}}</b><span>makers</span></div>
+    <div class="stat"><b>{{DATE}}</b><span>last update</span></div>
+  </div>
+
+  <h2>Download</h2>
+  <p>Every bullet in one JSON file, rebuilt on every change:</p>
+  <p><a class="button" href="v1/bullets.json">v1/bullets.json</a>
+     <a class="button ghost" href="{{REPO}}">Source on GitHub</a></p>
+  <pre>{
+  "format": 1,
+  "version": 1793390000,
+  "bullets": [
+    {
+      "maker": "Hornady", "id": "hornady-eld-match-264-147", "name": "ELD Match",
+      "diameter_in": 0.264, "weight_gr": 147, "bc": {"g1": 0.697, "g7": 0.351},
+      "length_in": 1.43, "source": {"type": "catalogue", "ref": "..."}
+    }
+  ]
+}</pre>
+  <p class="note"><code>version</code> only grows, so an app can keep the newest bundle it has seen.
+    A change that format-1 readers cannot handle will be published under <code>v2/</code>, and <code>v1/</code> keeps working.
+    Makers: {{MAKERS}}.</p>
+
+  <h2>License</h2>
+  <p>The data is licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>:
+    you may use and share it, also commercially, if you credit this project
+    (“Ballistics bullets, <a href="{{REPO}}">{{REPO}}</a>”) and share changes to the data under the same license.
+    The scripts in the repository are MIT-licensed. Parts of the data come from
+    <a href="https://github.com/ammolytics/projectiles">ammolytics/projectiles</a> (MIT); see the
+    <a href="{{REPO}}/blob/main/NOTICE">NOTICE</a>.</p>
+  <p class="note">Ballistic coefficients are the manufacturers’ published figures. They change between catalogue
+    editions and between lots: always check them against your own drops.</p>
+
+  <h2>Contribute</h2>
+  <p>Suggest a bullet from the ammo editor of the
+    <a href="https://play.google.com/store/apps/details?id=com.kgwlabs.ballistics">Ballistics by KGW Labs</a> app,
+    or open a pull request that edits a maker’s file in <a href="{{REPO}}/tree/main/bullets"><code>bullets/</code></a>
+    and names the source of the numbers. Every change is reviewed before it is published.
+    See <a href="{{REPO}}/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>.</p>
+
+  <footer>Maintained by KGW Labs · build {{COMMIT}}</footer>
+</main>
+</body>
+</html>
