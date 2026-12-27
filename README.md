@@ -52,3 +52,9 @@ The scripts in `tools/` are MIT-licensed.
 
 Ballistic coefficients are the manufacturers' published figures. They change between
 catalogue editions and between lots; always check them against your own drops.
+
+## Support
+
+The database and the Ballistics app are free. If they help you, you can leave a voluntary tip; it unlocks nothing.
+
+[![Support me on Ko-fi](.github/support-me-on-kofi.png)](https://ko-fi.com/kgwlabs)
